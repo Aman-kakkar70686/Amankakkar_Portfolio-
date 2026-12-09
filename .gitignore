@@ -1,0 +1,16 @@
+# Dependencies & Build
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+
+# Environment files (never commit real API keys)
+.env
+.env.local
+.env.*
+.env.*.local
+!.env.example
+
+# Unused duplicate raw assets (served assets live in public/)
+/image/
