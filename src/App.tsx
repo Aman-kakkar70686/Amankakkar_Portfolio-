@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -95,6 +96,8 @@ export function App() {
           Downloaded <span className="font-semibold text-[#0D4A3E]">Aman_Kakkar_Resume.html</span>
         </div>
       )}
+
+      <Analytics />
     </div>
   );
 }
