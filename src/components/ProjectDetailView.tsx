@@ -21,7 +21,7 @@ interface ProjectDetailViewProps {
   project: Project | null;
   onSelectProject: (project: Project) => void;
   onClose: () => void;
-  onBookCall: (prefillBrief: string) => void;
+  onOpenContact: (prefillBrief: string) => void;
 }
 
 function ProjectStageVisual({ project }: { project: Project }) {
@@ -153,7 +153,7 @@ export function ProjectDetailView({
   project,
   onSelectProject,
   onClose,
-  onBookCall,
+  onOpenContact,
 }: ProjectDetailViewProps) {
   const [subTab, setSubTab] = useState<'overview' | 'milestones' | 'visuals'>(
     'overview'
@@ -491,14 +491,14 @@ export function ProjectDetailView({
 
               <button
                 type="button"
-                onClick={() => onBookCall(`Project Inquiry: ${project.title}`)}
+                onClick={() => onOpenContact(`Project Inquiry: ${project.title}`)}
                 className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold transition-colors cursor-pointer ${
                   !project.githubUrl && !project.liveUrl
                     ? 'bg-[#0D4A3E] text-white hover:bg-[#09362D]'
                     : 'border border-[#D1D5DB] bg-white text-[#111827] hover:border-[#0D4A3E] hover:text-[#0D4A3E]'
                 }`}
               >
-                <span>Book 15-Min Discovery Call</span>
+                <span>Get in touch</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
             </div>

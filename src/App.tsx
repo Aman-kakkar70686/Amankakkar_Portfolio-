@@ -2,7 +2,8 @@ import { useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
-import { ExperienceSection } from './components/ExperienceSection';
+import { ArchitecturalTimeline } from './components/ArchitecturalTimeline';
+import { TestimonialsSection } from './components/TestimonialsSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactModal } from './components/ContactModal';
 import { ProjectDetailView } from './components/ProjectDetailView';
@@ -40,7 +41,8 @@ export function App() {
         <ProjectsSection
           onSelectProject={(project) => setSelectedProject(project)}
         />
-        <ExperienceSection />
+        <ArchitecturalTimeline />
+        <TestimonialsSection />
         <AboutSection />
       </main>
 
@@ -56,6 +58,9 @@ export function App() {
             </a>
             <a href="#experience" className="hover:text-white">
               Experience
+            </a>
+            <a href="#education" className="hover:text-white">
+              Education
             </a>
             <a href="#about" className="hover:text-white">
               About
@@ -81,7 +86,7 @@ export function App() {
         project={selectedProject}
         onSelectProject={(project) => setSelectedProject(project)}
         onClose={() => setSelectedProject(null)}
-        onBookCall={(brief) => {
+        onOpenContact={(brief) => {
           setSelectedProject(null);
           handleOpenContact(brief);
         }}

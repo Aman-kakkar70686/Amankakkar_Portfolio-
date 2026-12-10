@@ -51,8 +51,10 @@ export interface EducationItem {
 export const PORTFOLIO_DATA = {
   name: 'Aman Kakkar',
   initials: 'AK',
-  email: 'amankakkar.ai@gmail.com',
-  linkedinUrl: 'https://www.linkedin.com/in/aman-kakkar/',
+  email: 'progresswithaman@gmail.com',
+  phone: '+91 6350390906',
+  linkedinUrl: 'https://www.linkedin.com/in/aman-kakkar-1a988127a',
+  githubUrl: 'https://github.com/Aman-kakkar70686',
   eyebrow: 'AI PRODUCT MANAGEMENT · BENGALURU',
   subtitle: 'Building AI products that make complex work feel clear.',
   bio: 'Aman works across LLM evaluation, fine-tuning, and enterprise AI automation—partnering directly with clients and engineering teams to turn ambiguous workflows into reliable, measurable products.',
@@ -495,11 +497,19 @@ export function getPortfolioAssistantReply(query: string): AssistantResponse {
     };
   }
 
-  if (q.includes('location') || q.includes('nyc') || q.includes('new york') || q.includes('bengaluru') || q.includes('relocat')) {
+  if (q.includes('maxpayne') || q.includes('voice') || q.includes('excel') || q.includes('currently building') || q.includes('active build')) {
     return {
       answer:
-        'Aman is targeting AI Product Manager and Forward Deployed Engineer (FDE) opportunities, with preferred locations in Bengaluru and New York City (NYC).',
-      followUps: ['What are Aman’s technical skills?', 'What are Aman’s strengths?'],
+        'Aman is actively building MaxPayne alongside Zentriq. MaxPayne is a desktop voice and live-screen AI assistant powered by Gemini (gemini-3.5-flash-lite) for:\n• Verbal task management and checking tasks\n• Conversational daily planning\n• Live screen reading and launching desktop apps and folders\n• Excel automation',
+      followUps: ['What is Zentriq?', 'Where and when is Aman available?'],
+    };
+  }
+
+  if (q.includes('location') || q.includes('nyc') || q.includes('new york') || q.includes('bengaluru') || q.includes('relocat') || q.includes('when') || q.includes('available') || q.includes('january') || q.includes('2027')) {
+    return {
+      answer:
+        'Aman is targeting AI Product Manager, Associate Product Manager, or Forward Deployed Engineer roles in Bengaluru or New York City (NYC), available starting January 2027.',
+      followUps: ['What are Aman’s technical skills?', 'What is Aman currently building with MaxPayne?'],
     };
   }
 
@@ -538,11 +548,14 @@ export function getPortfolioAssistantReply(query: string): AssistantResponse {
     q.includes('evaluat') ||
     q.includes('vikram') ||
     q.includes('vsl') ||
-    q.includes('intern')
+    q.includes('intern') ||
+    q.includes('arkle') ||
+    q.includes('mysql') ||
+    q.includes('2024')
   ) {
     return {
       answer:
-        'As an AI Product Manager Intern at Viki.ai (May – August 2026), Aman led the 0-to-1 build of Vikram Solar’s VSL Logistics Portal—partnering with client operations stakeholders to turn real-world requirements into technical specs and shipped workflows.\n\nHe scoped and prototyped AI features, compared models and prompt configurations across accuracy, latency, and production fit, and built automated evaluation harnesses documented in design docs.',
+        'Aman has completed two internships:\n• viki.ai — AI Product Manager Intern (May 16, 2026 – August 20, 2026): Scoped and prototyped AI features, built LLM reliability benchmarks and automated evaluation harnesses, and led the 0-to-1 build of Vikram Solar’s VSL Logistics Portal.\n• Arkle Consultancy Pvt Ltd — IT Intern (May 2024 – August 2024): Collaborated in a 4-person team on 3 company websites using Figma, React.js responsive UI, and MySQL/SQL.',
       followUps: [
         'How does Aman run client discovery?',
         'What is Zentriq?',
@@ -575,15 +588,6 @@ export function getPortfolioAssistantReply(query: string): AssistantResponse {
         'Neural Style Transfer is a completed deep learning & computer vision project in Python. Aman used pre-trained VGG19 layers to extract content and style features and applied optimization techniques to blend the content of one image with the artistic style of another.',
       followUps: ['What is Zentriq?', 'How does Aman run client discovery?'],
       sectionLink: { label: 'Explore Selected Work', href: '#projects' },
-    };
-  }
-
-  if (q.includes('arkle') || q.includes('mysql') || q.includes('2024')) {
-    return {
-      answer:
-        'At Arkle Consultancy Pvt. Ltd. (May – August 2024), Aman worked as an IT Intern in a four-person team on three company websites—going from Figma prototypes to responsive web interfaces—and implemented and maintained the MySQL database.',
-      followUps: ['How did Aman evaluate AI models at Viki.ai?', 'What is Aman studying now?'],
-      sectionLink: { label: 'View Experience', href: '#experience' },
     };
   }
 

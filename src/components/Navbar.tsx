@@ -43,6 +43,12 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             Experience
           </a>
           <a
+            href="#education"
+            className="transition-colors hover:text-[#0D4A3E]"
+          >
+            Education
+          </a>
+          <a
             href="#about"
             className="transition-colors hover:text-[#0D4A3E]"
           >
@@ -71,6 +77,9 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         </a>
         <a href="#experience" className="hover:text-[#0D4A3E]">
           Experience
+        </a>
+        <a href="#education" className="hover:text-[#0D4A3E]">
+          Education
         </a>
         <a href="#about" className="hover:text-[#0D4A3E]">
           About

@@ -20,11 +20,12 @@ interface ChatMessage {
   role: 'user' | 'assistant';
   text: string;
   source?: 'gemini' | 'fallback';
+  usedTrainingData?: boolean;
   statusNote?: string;
   error?: string;
   followUps?: string[];
   sectionLink?: { label: string; href: string };
-  ctaBookCall?: boolean;
+  ctaContact?: boolean;
 }
 
 interface PortfolioAssistantProps {
@@ -131,6 +132,7 @@ export function PortfolioAssistant({
           role: 'assistant',
           text: reply.answer,
           source: reply.source,
+          usedTrainingData: reply.usedTrainingData,
           statusNote: reply.statusNote,
           error: reply.error,
           followUps: reply.followUps,
@@ -185,8 +187,8 @@ export function PortfolioAssistant({
             {
               id: `a-disc-done-${Date.now()}`,
               role: 'assistant',
-              text: `Here is your structured discovery brief:\n• Focus: ${nextAnswers[0]}\n• Context: ${nextAnswers[1]}\n• Goal / Timeline: ${nextAnswers[2]}\n\nAman can walk through an initial plan or role fit in a 15-minute discovery call.`,
-              ctaBookCall: true,
+              text: `Here is your structured discovery brief:\n• Focus: ${nextAnswers[0]}\n• Context: ${nextAnswers[1]}\n• Goal / Timeline: ${nextAnswers[2]}\n\nYou can send this directly to Aman via email or LinkedIn below.`,
+              ctaContact: true,
               followUps: ['What is Zentriq?', 'How does Aman run client discovery?'],
             },
           ]);
@@ -356,7 +358,11 @@ export function PortfolioAssistant({
                                   : 'bg-[#F3F4F6] text-[#4B5563]'
                               }`}
                             >
-                              {msg.source === 'gemini' ? 'via Gemini' : 'Curated Fallback'}
+                              {msg.source === 'gemini'
+                                ? msg.usedTrainingData
+                                  ? 'via Gemini · training_data'
+                                  : 'via Gemini'
+                                : 'Curated Fallback'}
                             </span>
                           )}
                           {msg.statusNote && !msg.error && (
@@ -368,7 +374,7 @@ export function PortfolioAssistant({
                   </div>
                 )}
 
-                {msg.role === 'assistant' && msg.ctaBookCall && (
+                {msg.role === 'assistant' && msg.ctaContact && (
                   <button
                     type="button"
                     onClick={() =>
@@ -378,7 +384,7 @@ export function PortfolioAssistant({
                     }
                     className="mt-2 ml-9 inline-flex items-center gap-1.5 rounded-lg bg-[#0D4A3E] px-3.5 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-[#09362D] cursor-pointer"
                   >
-                    <span>Book 15-Min Discovery Call</span>
+                    <span>Get in touch</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
                 )}
