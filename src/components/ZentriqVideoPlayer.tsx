@@ -1,19 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, VolumeX } from 'lucide-react';
+import { AlertCircle, RotateCcw, VolumeX } from 'lucide-react';
+
+const MEDIA_ERROR_LABELS: Record<number, string> = {
+  1: 'Playback aborted before loading completed.',
+  2: 'Network error interrupted the video stream.',
+  3: 'Browser could not decode the video frames.',
+  4: 'Video file missing, unreachable, or unsupported format.',
+};
 
 export function ZentriqVideoPlayer() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [videoError, setVideoError] = useState(false);
+  const [videoError, setVideoError] = useState<string | null>(null);
+  const [retryToken, setRetryToken] = useState(0);
 
-  // Enforce muted audio on mount
+  const videoSrc = `${import.meta.env.BASE_URL}video/zentriq_v.mp4`;
+
+  // Enforce muted audio on mount and retry
   useEffect(() => {
     const vid = videoRef.current;
     if (vid) {
       vid.muted = true;
       vid.defaultMuted = true;
     }
-  }, []);
+  }, [retryToken]);
 
   // Automatically pause when scrolled out of view to prevent background decoding lag
   useEffect(() => {
@@ -41,7 +51,19 @@ export function ZentriqVideoPlayer() {
         vid.pause();
       }
     };
-  }, []);
+  }, [retryToken]);
+
+  const handleVideoError = () => {
+    const code = videoRef.current?.error?.code ?? 4;
+    setVideoError(
+      MEDIA_ERROR_LABELS[code] ?? 'Unable to load /video/zentriq_v.mp4.'
+    );
+  };
+
+  const handleRetry = () => {
+    setVideoError(null);
+    setRetryToken((prev) => prev + 1);
+  };
 
   return (
     <div
@@ -55,25 +77,29 @@ export function ZentriqVideoPlayer() {
           <p className="mt-2 font-mono text-xs font-semibold text-[#F97316]">
             Video unavailable: /video/zentriq_v.mp4
           </p>
-          <p className="mt-1 max-w-md text-xs text-white/70">
-            Verify that <code className="text-white">zentriq_v.mp4</code> or{' '}
-            <code className="text-white">zentriq_v.webm</code> exists inside{' '}
-            <code className="text-white">public/video/</code>.
-          </p>
+          <p className="mt-1 max-w-md text-xs text-white/70">{videoError}</p>
+          <button
+            type="button"
+            onClick={handleRetry}
+            className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/20 cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>Retry video</span>
+          </button>
         </div>
       ) : (
         <div className="relative">
           <video
+            key={retryToken}
             ref={videoRef}
+            src={videoSrc}
             controls
             muted
             playsInline
             preload="metadata"
-            onError={() => setVideoError(true)}
+            onError={handleVideoError}
             className="aspect-video w-full bg-black object-contain"
           >
-            <source src="/video/zentriq_v.mp4" type="video/mp4" />
-            <source src="/video/zentriq_v.webm" type="video/webm" />
             Your browser does not support HTML5 video playback.
           </video>
 
