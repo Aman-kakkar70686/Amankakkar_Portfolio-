@@ -95,7 +95,7 @@ export function App() {
       {resumeToast && (
         <div
           role="status"
-          className="fixed right-5 bottom-5 z-50 rounded-xl border border-[#DEDBD2] bg-white px-4 py-2.5 text-[13px] font-medium text-[#111827] shadow-lg"
+          className="fixed right-4 bottom-4 z-50 rounded-xl border border-[#DEDBD2] bg-white px-3 py-2 text-[12px] font-medium text-[#111827] shadow-lg sm:px-4 sm:py-2.5 sm:text-[13px]"
         >
           Downloaded <span className="font-semibold text-[#0D4A3E]">Aman_Kakkar_Resume.html</span>
         </div>
