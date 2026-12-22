@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { HookBanner } from './components/HookBanner';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ArchitecturalTimeline } from './components/ArchitecturalTimeline';
 import { TestimonialsSection } from './components/TestimonialsSection';
@@ -38,6 +39,7 @@ export function App() {
           onDownloadResume={handleDownloadResume}
           onOpenContact={handleOpenContact}
         />
+        <HookBanner />
         <ProjectsSection
           onSelectProject={(project) => setSelectedProject(project)}
         />
