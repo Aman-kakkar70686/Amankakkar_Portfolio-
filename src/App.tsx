@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -30,6 +31,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#111827]">
+      <Analytics />
       <Navbar onOpenContact={() => handleOpenContact()} />
 
       <main>
