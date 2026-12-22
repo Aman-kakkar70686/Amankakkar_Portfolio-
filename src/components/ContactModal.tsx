@@ -64,6 +64,14 @@ Name / Organization: ${orgName}
 Role or Project Details: ${challenge}
 Timeline / Note: ${goalTimeline}`;
 
+  const emailSubject = `[${topic}] ${orgName || 'Portfolio Inquiry'}`;
+  const mailtoHref = `mailto:progresswithaman@gmail.com?subject=${encodeURIComponent(
+    emailSubject
+  )}&body=${encodeURIComponent(formattedSummary)}`;
+  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=progresswithaman@gmail.com&su=${encodeURIComponent(
+    emailSubject
+  )}&body=${encodeURIComponent(formattedSummary)}`;
+
   const handleCopySummary = async () => {
     try {
       await navigator.clipboard.writeText(formattedSummary);
@@ -267,13 +275,21 @@ Timeline / Note: ${goalTimeline}`;
                 </button>
 
                 <a
-                  href={`mailto:${PORTFOLIO_DATA.email}?subject=${encodeURIComponent(
-                    `[${topic}] ${orgName}`
-                  )}&body=${encodeURIComponent(formattedSummary)}`}
+                  href={mailtoHref}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D4A3E] px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#09362D]"
                 >
                   <Mail className="h-3.5 w-3.5" />
                   <span>Open in Email</span>
+                </a>
+
+                <a
+                  href={gmailHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#0D4A3E] bg-[#0D4A3E]/10 px-4 py-2 text-[13px] font-semibold text-[#0D4A3E] transition-colors hover:bg-[#0D4A3E] hover:text-white"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  <span>Open in Gmail</span>
                 </a>
               </div>
             </div>
