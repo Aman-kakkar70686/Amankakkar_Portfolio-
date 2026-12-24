@@ -117,11 +117,13 @@ function StampCard({
             </div>
           </div>
 
-          <div className="mt-3 flex items-end justify-between gap-2">
-            <div className="flex flex-wrap gap-x-2 gap-y-1 font-mono text-[9.5px] leading-snug text-[#6B7280]">
-              {project.tags.slice(0, 3).map((tag, idx) => (
-                <span key={tag} className="whitespace-nowrap">
-                  {idx > 0 && <span className="mr-2 text-[#9CA3AF]">·</span>}
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5">
+              {project.tags.slice(0, 3).map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 text-[11px] font-normal text-[#6B7280]"
+                >
                   {tag}
                 </span>
               ))}

@@ -14,7 +14,7 @@ export function Hero({
   onOpenContact,
 }: HeroProps) {
   return (
-    <section className="border-b border-[#E5E7EB] bg-[#FAF9F6]">
+    <section className="bg-transparent">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:py-20">
         {/* Left Column */}
         <div className="lg:col-span-7">

@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   GraduationCap,
 } from 'lucide-react';
+import { Reveal } from './Reveal';
 
 interface TimelineMilestone {
   id: string;
@@ -196,56 +197,58 @@ export function ArchitecturalTimeline() {
     <section
       ref={containerRef}
       style={{ contain: 'layout' }}
-      className="border-t border-[#E5E7EB] bg-[#FAF9F6] py-16 sm:py-22"
+      className="border-t border-[#E5E7EB]/60 bg-transparent py-16 sm:py-22"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Sticky Editorial Column */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-24">
-              <p className="text-[11px] font-semibold tracking-[0.16em] text-[#0D4A3E] uppercase">
-                02 / EXPERIENCE &amp; 03 / EDUCATION
-              </p>
+              <Reveal delayMs={0}>
+                <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#0D4A3E] uppercase">
+                  02 / EXPERIENCE &amp; 03 / EDUCATION
+                </p>
 
-              <h2 className="font-display mt-3 text-3xl font-semibold leading-[1.15] tracking-tight text-[#111827] sm:text-4xl">
-                Turning real workflows into product decisions.
-              </h2>
+                <h2 className="font-display mt-3 text-3xl font-semibold leading-[1.15] tracking-tight text-[#111827] sm:text-4xl">
+                  Turning real workflows into product decisions.
+                </h2>
 
-              <p className="mt-4 text-[14.5px] leading-relaxed text-[#4B5563]">
-                From early web engineering and AI/Data Science foundations to enterprise LLM evaluation, logistics product delivery, and applied research.
-              </p>
+                <p className="mt-4 text-[14.5px] leading-relaxed text-[#4B5563]">
+                  From early web engineering and AI/Data Science foundations to enterprise LLM evaluation, logistics product delivery, and applied research.
+                </p>
 
-              {/* Editorial Progress Readout */}
-              <div className="mt-7 rounded-2xl border border-[#DEDBD2] bg-white p-4 shadow-2xs">
-                <div className="flex items-center justify-between text-[11px] font-semibold">
-                  <span className="tracking-[0.12em] text-[#6B7280] uppercase">
-                    Architectural Timeline
-                  </span>
-                  <span className="font-mono text-[#0D4A3E]">
-                    {progressPct}%
-                  </span>
+                {/* Editorial Progress Readout */}
+                <div className="mt-7 rounded-2xl border border-[#DEDBD2] bg-white p-4 shadow-2xs">
+                  <div className="flex items-center justify-between text-[11px] font-semibold">
+                    <span className="tracking-[0.12em] text-[#6B7280] uppercase">
+                      Architectural Timeline
+                    </span>
+                    <span className="font-mono text-[#0D4A3E]">
+                      {progressPct}%
+                    </span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E3DC]">
+                    <div
+                      className="h-full origin-left bg-[#0D4A3E] transition-transform duration-75"
+                      style={{ transform: `scaleX(${scrollProgress})` }}
+                    />
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a
+                      href="#experience"
+                      className="rounded-full border border-[#DEDBD2] bg-[#FAF9F6] px-2.5 py-1 text-[11px] font-medium text-[#374151] hover:border-[#0D4A3E] hover:text-[#0D4A3E]"
+                    >
+                      02 · Experience
+                    </a>
+                    <a
+                      href="#education"
+                      className="rounded-full border border-[#DEDBD2] bg-[#FAF9F6] px-2.5 py-1 text-[11px] font-medium text-[#374151] hover:border-[#0D4A3E] hover:text-[#0D4A3E]"
+                    >
+                      03 · Education
+                    </a>
+                  </div>
                 </div>
-                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E3DC]">
-                  <div
-                    className="h-full origin-left bg-[#0D4A3E] transition-transform duration-75"
-                    style={{ transform: `scaleX(${scrollProgress})` }}
-                  />
-                </div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <a
-                    href="#experience"
-                    className="rounded-full border border-[#DEDBD2] bg-[#FAF9F6] px-2.5 py-1 text-[11px] font-medium text-[#374151] hover:border-[#0D4A3E] hover:text-[#0D4A3E]"
-                  >
-                    02 · Experience
-                  </a>
-                  <a
-                    href="#education"
-                    className="rounded-full border border-[#DEDBD2] bg-[#FAF9F6] px-2.5 py-1 text-[11px] font-medium text-[#374151] hover:border-[#0D4A3E] hover:text-[#0D4A3E]"
-                  >
-                    03 · Education
-                  </a>
-                </div>
-              </div>
+              </Reveal>
             </div>
           </div>
 
@@ -302,7 +305,8 @@ export function ArchitecturalTimeline() {
                       />
                     </span>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Reveal delayMs={Math.min(idx * 70, 210)}>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                       <p
                         className={`font-mono text-[11px] font-semibold tracking-[0.12em] uppercase transition-colors duration-300 ${
                           illuminated ? 'text-[#0D4A3E]' : 'text-[#6B7280]'
@@ -368,6 +372,7 @@ export function ArchitecturalTimeline() {
                         ))}
                       </div>
                     )}
+                    </Reveal>
                   </article>
                 );
               })}

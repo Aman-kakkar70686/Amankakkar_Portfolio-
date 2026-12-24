@@ -200,9 +200,9 @@ export function ProjectDetailView({
               <span>Back to Wheel / Projects</span>
             </button>
 
-            <span className="hidden text-[12px] text-[#6B7280] sm:inline">
+            <span className="hidden font-mono text-xs tracking-[0.08em] text-[#6B7280] sm:inline">
               01 / SELECTED WORK /{' '}
-              <strong className="text-[#111827]">{project.title}</strong>
+              <strong className="font-sans text-[#111827]">{project.title}</strong>
             </span>
           </div>
 
@@ -245,7 +245,7 @@ export function ProjectDetailView({
             <span className="text-[11px] font-semibold tracking-[0.15em] text-[#0D4A3E] uppercase">
               {project.eyebrow}
             </span>
-            <span className="rounded-full border border-[#DEDBD2] bg-white px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[#374151] uppercase">
+            <span className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 text-xs font-normal tracking-[0.06em] text-[#6B7280] uppercase">
               {project.badge}
             </span>
           </div>
@@ -315,7 +315,7 @@ export function ProjectDetailView({
                     >
                       <div className="flex items-center justify-between gap-2">
                         <Award className="h-4 w-4 text-[#EA580C]" />
-                        <span className="rounded-md bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0D4A3E]">
+                        <span className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[11px] font-normal text-[#6B7280]">
                           {m.badge}
                         </span>
                       </div>
@@ -418,7 +418,7 @@ export function ProjectDetailView({
                           <span className="text-[13.5px] font-bold text-[#111827]">
                             {m.title}
                           </span>
-                          <span className="shrink-0 rounded bg-[#FAF9F6] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0D4A3E]">
+                          <span className="shrink-0 rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[11px] font-normal text-[#6B7280]">
                             {m.badge}
                           </span>
                         </div>
@@ -540,7 +540,7 @@ export function ProjectDetailView({
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-1 text-[11.5px] font-medium text-[#374151]"
+                  className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 text-xs font-normal text-[#6B7280]"
                 >
                   {tag}
                 </span>

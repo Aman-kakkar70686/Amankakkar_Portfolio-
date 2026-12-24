@@ -252,7 +252,7 @@ export function HookBanner() {
   return (
     <section
       aria-label="AI Product Management Hook"
-      className="overflow-x-clip border-b border-[#E5E7EB] bg-[#FAF9F6] py-6 sm:py-10"
+      className="overflow-x-clip border-t border-[#E5E7EB]/60 bg-transparent py-6 sm:py-10"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <div

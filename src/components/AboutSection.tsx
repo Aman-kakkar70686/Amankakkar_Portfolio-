@@ -1,6 +1,7 @@
 import { Award, BookOpen } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { PixelAvatar } from './PixelAvatar';
+import { Reveal } from './Reveal';
 import { SkillTreePractice } from './SkillTreePractice';
 
 export function AboutSection() {
@@ -12,14 +13,15 @@ export function AboutSection() {
       className="bg-[#0D4A3E] py-16 text-white sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <p className="text-[11px] font-semibold tracking-[0.16em] text-white/70 uppercase">
+        <p className="font-mono text-xs font-semibold tracking-[0.14em] text-white/75 uppercase">
           04 / ABOUT
         </p>
 
         <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Side: Product instincts, Research, Education & Certificates */}
           <div className="lg:col-span-6">
-            <h2 className="font-display text-3xl font-semibold leading-[1.15] tracking-tight text-white sm:text-[2.15rem]">
+            <Reveal delayMs={0}>
+              <h2 className="font-display text-3xl font-semibold leading-[1.15] tracking-tight text-white sm:text-[2.15rem]">
               {about.heading}
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-white/80">
@@ -91,11 +93,14 @@ export function AboutSection() {
                 </ul>
               </div>
             </div>
+            </Reveal>
           </div>
 
           {/* Right Side: Compact Interactive Skill Tree ("Areas of practice") */}
           <div className="lg:col-span-6 lg:border-l lg:border-white/15 lg:pl-8">
-            <SkillTreePractice />
+            <Reveal delayMs={80}>
+              <SkillTreePractice />
+            </Reveal>
           </div>
         </div>
       </div>

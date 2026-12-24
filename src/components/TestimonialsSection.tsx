@@ -8,6 +8,7 @@ import {
   Send,
   X,
 } from 'lucide-react';
+import { Reveal } from './Reveal';
 
 export interface TestimonialItem {
   id: string;
@@ -140,45 +141,47 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="border-t border-[#E5E7EB] bg-[#FAF9F6] py-16 sm:py-20"
+      className="border-t border-[#E5E7EB]/60 bg-transparent py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Top Header + Add Feedback CTA */}
-        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-[#0D4A3E] uppercase">
-              TESTIMONIALS &amp; FEEDBACK
-            </p>
-            <h2 className="font-display mt-2.5 text-3xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
-              Collaboration notes &amp; client signals.
-            </h2>
-          </div>
+        <Reveal delayMs={0}>
+          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#0D4A3E] uppercase">
+                TESTIMONIALS &amp; FEEDBACK
+              </p>
+              <h2 className="font-display mt-2.5 text-3xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
+                Collaboration notes &amp; client signals.
+              </h2>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            {justAdded && (
-              <span className="rounded-full border border-[#0D4A3E]/30 bg-[#0D4A3E]/10 px-3 py-1 text-[12px] font-medium text-[#0D4A3E]">
-                Added to slider
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={() => setShowForm((v) => !v)}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#0D4A3E] bg-white px-4 py-2 text-[13px] font-semibold text-[#0D4A3E] transition-colors hover:bg-[#0D4A3E] hover:text-white cursor-pointer"
-            >
-              {showForm ? (
-                <>
-                  <X className="h-4 w-4" />
-                  <span>Close Form</span>
-                </>
-              ) : (
-                <>
-                  <MessageSquarePlus className="h-4 w-4" />
-                  <span>Add Feedback / Testimonial</span>
-                </>
+            <div className="flex flex-wrap items-center gap-3">
+              {justAdded && (
+                <span className="rounded-full border border-[#0D4A3E]/30 bg-[#0D4A3E]/10 px-3 py-1 text-[12px] font-medium text-[#0D4A3E]">
+                  Added to slider
+                </span>
               )}
-            </button>
+              <button
+                type="button"
+                onClick={() => setShowForm((v) => !v)}
+                className="inline-flex items-center gap-2 rounded-lg border border-[#0D4A3E] bg-white px-4 py-2 text-[13px] font-semibold text-[#0D4A3E] transition-colors hover:bg-[#0D4A3E] hover:text-white cursor-pointer"
+              >
+                {showForm ? (
+                  <>
+                    <X className="h-4 w-4" />
+                    <span>Close Form</span>
+                  </>
+                ) : (
+                  <>
+                    <MessageSquarePlus className="h-4 w-4" />
+                    <span>Add Feedback / Testimonial</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Inline Add Feedback Form */}
         {showForm && (
@@ -271,13 +274,14 @@ export function TestimonialsSection() {
         )}
 
         {/* Left-to-Right One-by-One Slider */}
-        <div
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onFocus={() => setIsPaused(true)}
-          onBlur={() => setIsPaused(false)}
-          className="mt-8 rounded-2xl border border-[#DEDBD2] bg-white p-5 shadow-xs sm:p-8"
-        >
+        <Reveal delayMs={80}>
+          <div
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onFocus={() => setIsPaused(true)}
+            onBlur={() => setIsPaused(false)}
+            className="mt-8 rounded-2xl border border-[#DEDBD2] bg-white p-5 shadow-xs sm:p-8"
+          >
           <div className="overflow-hidden">
             <div
               className="flex transition-transform duration-500 ease-out will-change-transform"
@@ -369,7 +373,8 @@ export function TestimonialsSection() {
               </button>
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -220,7 +220,7 @@ export function PortfolioAssistant({
   return (
     <div
       id="portfolio-assistant"
-      className="flex h-[545px] flex-col overflow-hidden rounded-2xl border border-[#DEDBD2] bg-white shadow-[0_12px_36px_-12px_rgba(13,74,62,0.12)]"
+      className="flex h-[545px] flex-col overflow-hidden rounded-2xl border border-[#0D4A3E]/12 bg-white shadow-[0_12px_40px_rgba(13,74,62,0.06)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_48px_rgba(13,74,62,0.09)]"
     >
       {/* Dark Green Header Bar */}
       <div className="flex items-center justify-between bg-[#0D4A3E] px-4 py-3 text-white">
@@ -308,10 +308,10 @@ export function PortfolioAssistant({
                   key={prompt}
                   type="button"
                   onClick={() => submitQuery(prompt)}
-                  className="group flex w-full items-center justify-between rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-left text-[12.5px] font-medium text-[#1F2937] transition-all hover:border-[#0D4A3E]/50 hover:bg-[#0D4A3E]/[0.03] cursor-pointer"
+                  className="group flex w-full items-center justify-between rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-left text-[12.5px] font-medium text-[#1F2937] transition-all duration-200 hover:border-[#0D4A3E]/30 hover:bg-[#0D4A3E]/[0.03] cursor-pointer"
                 >
                   <span>{prompt}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#9CA3AF] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0D4A3E]" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#9CA3AF] transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0D4A3E]" />
                 </button>
               ))}
             </div>
