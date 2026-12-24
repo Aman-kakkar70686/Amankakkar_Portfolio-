@@ -5,7 +5,7 @@ type EducationFilter = 'all' | 'degrees' | 'research' | 'certifications';
 
 const DEGREES = [
   {
-    period: '2025 – MAY 2027',
+    period: '2025 – PRESENT',
     tag: 'DEGREE · POSTGRADUATE',
     title: 'Master of Computer Applications (AI & Machine Learning)',
     institution: 'Kristu Jayanti University, Bengaluru',

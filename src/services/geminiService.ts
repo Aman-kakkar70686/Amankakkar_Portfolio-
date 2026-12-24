@@ -146,7 +146,7 @@ VERIFIED PROFILE FACTS (GROUND TRUTH):
   • viki.ai — AI Product Manager Intern (May 16, 2026 – August 20, 2026): Scoped and prototyped AI features, built LLM reliability benchmarks & automated evaluation harnesses, and led the 0-to-1 VSL Logistics Portal for Vikram Solar.
   • Arkle Consultancy Pvt Ltd — IT Intern (May 2024 – August 2024): 4-person team building 3 company websites using Figma, React.js responsive UI, and MySQL/SQL database.
 - Education & Credentials:
-  • MCA at Kristu Jayanti University, Bengaluru (Expected May 2027); BCA in AI & Data Science at Poornima University, Jaipur (May 2025).
+  • MCA at Kristu Jayanti University, Bengaluru (In Progress); BCA in AI & Data Science at Poornima University, Jaipur (May 2025).
   • Research paper: "Ethical Concerns of AI in Surveillance".
   • Certifications: Microsoft Azure, Microsoft Power BI, NPTEL Public Speaking, NPTEL Machine Learning, Red Hat IT Aptitude Test - India 2023.
 - Four Allowed Pillars:

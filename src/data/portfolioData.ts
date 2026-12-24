@@ -56,11 +56,11 @@ export const PORTFOLIO_DATA = {
   linkedinUrl: 'https://www.linkedin.com/in/aman-kakkar-1a988127a',
   githubUrl: 'https://github.com/Aman-kakkar70686',
   eyebrow: 'AI PRODUCT MANAGEMENT · BENGALURU',
-  subtitle: 'Building AI products that make complex work feel clear.',
-  bio: 'Aman works across LLM evaluation, fine-tuning, and enterprise AI automation—partnering directly with clients and engineering teams to turn ambiguous workflows into reliable, measurable products.',
+  subtitle: 'AI products that hold up in production, not just demos.',
+  bio: 'I turn ambiguous briefs into measurable AI workflows—combining client discovery, prototyping, and LLM evaluation to ship 0-to-1 products with engineering. Previously delivered the VSL Logistics Portal at viki.ai.',
   heroMeta: [
     { label: 'PRODUCT WORK', value: 'AI Product Manager Intern · Viki.ai' },
-    { label: 'CURRENTLY STUDYING', value: 'MCA · Expected May 2027' },
+    { label: 'CURRENTLY STUDYING', value: 'MCA · Kristu Jayanti University' },
   ],
   projects: [
     {
@@ -390,7 +390,7 @@ export const PORTFOLIO_DATA = {
     researchTitle: 'Ethical Concerns of AI in Surveillance',
     education: [
       {
-        period: 'EXPECTED MAY 2027',
+        period: '2025 – PRESENT',
         degree: 'Master of Computer Applications',
         institution: 'Kristu Jayanti University · Bengaluru, Karnataka',
       },
@@ -576,7 +576,7 @@ export function getPortfolioAssistantReply(query: string): AssistantResponse {
   ) {
     return {
       answer:
-        'Aman is currently pursuing a Master of Computer Applications (MCA) at Kristu Jayanti University in Bengaluru, Karnataka (expected May 2027).\n\nPreviously, he completed his BCA in AI & Data Science at Poornima University in Jaipur, Rajasthan in May 2025.',
+        'Aman is currently pursuing a Master of Computer Applications (MCA) at Kristu Jayanti University in Bengaluru, Karnataka.\n\nPreviously, he completed his BCA in AI & Data Science at Poornima University in Jaipur, Rajasthan in May 2025.',
       followUps: ['What certificates does Aman hold?', 'What are Aman’s core skills?'],
       sectionLink: { label: 'View About & Education', href: '#about' },
     };

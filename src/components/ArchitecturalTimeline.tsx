@@ -58,9 +58,9 @@ const TIMELINE_MILESTONES: TimelineMilestone[] = [
     pills: ['Figma', 'Responsive UI', 'MySQL / SQL'],
   },
   {
-    id: 'mca-2027',
+    id: 'mca-in-progress',
     sectionTag: '03 / EDUCATION · 03',
-    period: '2025 – MAY 2027',
+    period: '2025 – PRESENT',
     category: 'education',
     title: 'MCA in Artificial Intelligence & Machine Learning',
     org: 'Kristu Jayanti University, Bengaluru',
@@ -352,7 +352,7 @@ export function ArchitecturalTimeline() {
 
                     {item.pills && item.pills.length > 0 && (
                       <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                        {item.id === 'mca-2027' && (
+                        {item.id === 'mca-in-progress' && (
                           <span className="mr-1 inline-flex items-center gap-1 text-[10.5px] font-semibold text-[#0D4A3E] uppercase">
                             <Award className="h-3 w-3 text-[#EA580C]" />
                             <span>Credentials:</span>
