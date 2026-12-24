@@ -25,10 +25,25 @@ const SNOWFLAKES = [
 export function AboutSection() {
   const { about } = PORTFOLIO_DATA;
   const sectionRef = useRef<HTMLElement>(null);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 768px)').matches
+      : false
+  );
   const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mql = window.matchMedia('(min-width: 768px)');
+    const update = () => setIsDesktop(mql.matches);
+    update();
+    mql.addEventListener('change', update);
+    return () => mql.removeEventListener('change', update);
+  }, []);
 
   // Pause snowfall when About is off-screen so scrolling elsewhere stays zero-overhead
   useEffect(() => {
+    if (!isDesktop) return;
     const el = sectionRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
       setInView(true);
@@ -46,7 +61,7 @@ export function AboutSection() {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [isDesktop]);
 
   return (
     <section
@@ -54,28 +69,30 @@ export function AboutSection() {
       id="about"
       className="relative overflow-hidden bg-[#0D4A3E] py-16 text-white sm:py-20"
     >
-      {/* Subtle Snowfall Layer Scoped Strictly Inside About */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-      >
-        {SNOWFLAKES.map((flake, idx) => (
-          <span
-            key={idx}
-            className="animate-about-snow absolute -top-3 rounded-full will-change-transform"
-            style={{
-              left: flake.left,
-              width: `${flake.size}px`,
-              height: `${flake.size}px`,
-              opacity: flake.opacity,
-              backgroundColor: flake.slate ? '#CBD5E1' : '#FFFFFF',
-              animationDuration: `${flake.duration}s`,
-              animationDelay: `${flake.delay}s`,
-              animationPlayState: inView ? 'running' : 'paused',
-            }}
-          />
-        ))}
-      </div>
+      {/* Subtle Snowfall Layer Scoped Strictly Inside About (Desktop >= 768px only) */}
+      {isDesktop && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden md:block"
+        >
+          {SNOWFLAKES.map((flake, idx) => (
+            <span
+              key={idx}
+              className="animate-about-snow absolute -top-3 rounded-full will-change-transform"
+              style={{
+                left: flake.left,
+                width: `${flake.size}px`,
+                height: `${flake.size}px`,
+                opacity: flake.opacity,
+                backgroundColor: flake.slate ? '#CBD5E1' : '#FFFFFF',
+                animationDuration: `${flake.duration}s`,
+                animationDelay: `${flake.delay}s`,
+                animationPlayState: inView ? 'running' : 'paused',
+              }}
+            />
+          ))}
+        </div>
+      )}
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <p className="font-mono text-xs font-semibold tracking-[0.14em] text-white/75 uppercase">

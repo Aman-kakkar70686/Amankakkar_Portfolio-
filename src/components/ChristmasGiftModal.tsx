@@ -4,12 +4,32 @@ import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { ChristmasCardModal } from './ChristmasCardModal';
 
 export function ChristmasGiftTrigger() {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 768px)').matches
+      : false
+  );
   const [open, setOpen] = useState(false);
   const [flashing, setFlashing] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   const openTimerRef = useRef<number | null>(null);
   const flashTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mql = window.matchMedia('(min-width: 768px)');
+    const update = () => {
+      setIsDesktop(mql.matches);
+      if (!mql.matches) {
+        setOpen(false);
+        setFlashing(false);
+      }
+    };
+    update();
+    mql.addEventListener('change', update);
+    return () => mql.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -57,7 +77,7 @@ export function ChristmasGiftTrigger() {
     window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
   };
 
-  if (dismissed && !open && !flashing) {
+  if (!isDesktop || (dismissed && !open && !flashing)) {
     return null;
   }
 
