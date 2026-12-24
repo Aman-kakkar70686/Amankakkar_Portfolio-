@@ -7,6 +7,7 @@ import { ArchitecturalTimeline } from './components/ArchitecturalTimeline';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactModal } from './components/ContactModal';
+import { ChristmasGiftTrigger } from './components/ChristmasGiftModal';
 import { ProjectDetailView } from './components/ProjectDetailView';
 import { Reveal } from './components/Reveal';
 import { downloadResume } from './utils/resume';
@@ -31,18 +32,14 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#FAF9F6] text-[#111827]">
-      {/* Subtle Editorial Dot-Grid Texture across #FAF9F6 canvas */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0"
-        style={{
-          backgroundImage:
-            'radial-gradient(rgba(13, 74, 62, 0.055) 1px, transparent 1px)',
-          backgroundSize: '24px 24px',
-        }}
-      />
-
+    <div
+      className="relative min-h-screen bg-[#FAF9F6] text-[#111827]"
+      style={{
+        backgroundImage:
+          'radial-gradient(rgba(13, 74, 62, 0.055) 1px, transparent 1px)',
+        backgroundSize: '24px 24px',
+      }}
+    >
       <Navbar onOpenContact={() => handleOpenContact()} />
 
       <main className="relative z-10">
@@ -97,6 +94,8 @@ export function App() {
         onClose={() => setContactOpen(false)}
         initialBrief={contactPrefill}
       />
+
+      <ChristmasGiftTrigger />
 
       <ProjectDetailView
         project={selectedProject}

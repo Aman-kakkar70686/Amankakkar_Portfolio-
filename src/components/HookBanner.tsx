@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { CandyCaneIcon, OrnamentIcon } from './ChristmasAccents';
 
 type WordKey = 'scope' | 'ship' | 'evaluate';
 
@@ -254,7 +255,21 @@ export function HookBanner() {
       aria-label="AI Product Management Hook"
       className="overflow-x-clip border-t border-[#E5E7EB]/60 bg-transparent py-6 sm:py-10"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
+        {/* Subtle Editorial Holiday Edge Accents (Desktop Only) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-8 hidden -translate-y-1/2 -rotate-12 opacity-[0.14] md:block"
+        >
+          <OrnamentIcon className="h-7 w-7" />
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-8 hidden -translate-y-1/2 rotate-12 opacity-[0.14] md:block"
+        >
+          <CandyCaneIcon className="h-7 w-7" />
+        </div>
+
         <div
           ref={stripRef}
           onMouseEnter={() => handleEngage()}

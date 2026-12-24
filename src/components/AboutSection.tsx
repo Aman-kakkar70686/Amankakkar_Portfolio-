@@ -1,18 +1,83 @@
+import { useEffect, useRef, useState } from 'react';
 import { Award, BookOpen } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { PixelAvatar } from './PixelAvatar';
 import { Reveal } from './Reveal';
 import { SkillTreePractice } from './SkillTreePractice';
 
+const SNOWFLAKES = [
+  { left: '5%', size: 3.5, opacity: 0.55, duration: 11, delay: -2, slate: false },
+  { left: '12%', size: 2.5, opacity: 0.45, duration: 14, delay: -7, slate: true },
+  { left: '20%', size: 4.5, opacity: 0.7, duration: 10, delay: -4, slate: false },
+  { left: '28%', size: 3, opacity: 0.5, duration: 15, delay: -9, slate: true },
+  { left: '36%', size: 4, opacity: 0.65, duration: 12, delay: -1, slate: false },
+  { left: '44%', size: 2.5, opacity: 0.48, duration: 16, delay: -6, slate: false },
+  { left: '52%', size: 4.5, opacity: 0.75, duration: 10.5, delay: -3, slate: true },
+  { left: '60%', size: 3, opacity: 0.52, duration: 13.5, delay: -8, slate: false },
+  { left: '68%', size: 4, opacity: 0.68, duration: 11.5, delay: -5, slate: false },
+  { left: '76%', size: 2.5, opacity: 0.46, duration: 15.5, delay: -10, slate: true },
+  { left: '84%', size: 4.5, opacity: 0.74, duration: 10.5, delay: -2.5, slate: false },
+  { left: '91%', size: 3, opacity: 0.56, duration: 14.5, delay: -6.5, slate: true },
+  { left: '16%', size: 3.5, opacity: 0.58, duration: 13, delay: -11, slate: false },
+  { left: '72%', size: 3.5, opacity: 0.6, duration: 12.2, delay: -4.5, slate: true },
+];
+
 export function AboutSection() {
   const { about } = PORTFOLIO_DATA;
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+
+  // Pause snowfall when About is off-screen so scrolling elsewhere stays zero-overhead
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setInView(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.02 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="about"
-      className="bg-[#0D4A3E] py-16 text-white sm:py-20"
+      className="relative overflow-hidden bg-[#0D4A3E] py-16 text-white sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      {/* Subtle Snowfall Layer Scoped Strictly Inside About */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        {SNOWFLAKES.map((flake, idx) => (
+          <span
+            key={idx}
+            className="animate-about-snow absolute -top-3 rounded-full will-change-transform"
+            style={{
+              left: flake.left,
+              width: `${flake.size}px`,
+              height: `${flake.size}px`,
+              opacity: flake.opacity,
+              backgroundColor: flake.slate ? '#CBD5E1' : '#FFFFFF',
+              animationDuration: `${flake.duration}s`,
+              animationDelay: `${flake.delay}s`,
+              animationPlayState: inView ? 'running' : 'paused',
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <p className="font-mono text-xs font-semibold tracking-[0.14em] text-white/75 uppercase">
           04 / ABOUT
         </p>

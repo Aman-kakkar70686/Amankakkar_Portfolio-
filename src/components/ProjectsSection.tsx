@@ -1,4 +1,5 @@
 import { PORTFOLIO_DATA, type Project } from '../data/portfolioData';
+import { PineTreeIcon, SnowflakeIcon } from './ChristmasAccents';
 import { ProjectWheel } from './ProjectWheel';
 import { Reveal } from './Reveal';
 
@@ -15,9 +16,18 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Section Header */}
         <Reveal delayMs={0}>
-          <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#0D4A3E] uppercase">
-            01 / SELECTED WORK
-          </p>
+          <div className="flex items-center gap-2.5">
+            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#0D4A3E] uppercase">
+              01 / SELECTED WORK
+            </p>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none inline-flex items-center gap-1 opacity-15"
+            >
+              <PineTreeIcon className="h-4 w-4" />
+              <SnowflakeIcon className="h-3.5 w-3.5" />
+            </span>
+          </div>
 
           <div className="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h2 className="font-display text-3xl font-semibold tracking-tight text-[#111827] sm:text-4xl">

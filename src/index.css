@@ -76,3 +76,134 @@
 .animate-pixel-idle {
   animation: pixel-idle 2.8s steps(2, end) infinite;
 }
+
+@keyframes gift-drop {
+  0% {
+    transform: translate3d(0, -100vh, 0);
+  }
+  78% {
+    transform: translate3d(0, 6px, 0);
+  }
+  90% {
+    transform: translate3d(0, -3px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gift-shake {
+  0%, 74%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  79% {
+    transform: translate3d(0, -5px, 0) rotate(-8deg);
+  }
+  84% {
+    transform: translate3d(0, -7px, 0) rotate(8deg);
+  }
+  89% {
+    transform: translate3d(0, -4px, 0) rotate(-6deg);
+  }
+  94% {
+    transform: translate3d(0, -1px, 0) rotate(4deg);
+  }
+}
+
+@keyframes gift-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  38% {
+    opacity: 0.85;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes gift-card-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes about-snow-fall {
+  0% {
+    transform: translate3d(0, -12px, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, 105vh, 0);
+  }
+}
+
+.animate-gift-drop {
+  will-change: transform;
+  animation: gift-drop 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gift-shake {
+  will-change: transform;
+  animation: gift-shake 3.8s ease-in-out 4.1s infinite;
+}
+
+.animate-gift-shake:hover {
+  animation-play-state: paused;
+}
+
+.animate-gift-flash {
+  animation: gift-flash 420ms ease-out forwards;
+}
+
+.animate-gift-card-pop {
+  animation: gift-card-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-about-snow {
+  animation-name: about-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gift-drop,
+  .animate-gift-shake,
+  .animate-gift-flash,
+  .animate-gift-card-pop,
+  .animate-about-snow,
+  .christmas-card-backdrop,
+  .christmas-card-panel {
+    animation: none !important;
+  }
+}

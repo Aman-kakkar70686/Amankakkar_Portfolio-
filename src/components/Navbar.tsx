@@ -92,10 +92,11 @@ export function Navbar({ onOpenContact }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-all duration-200 ${
+      style={{ transform: 'translateZ(0)' }}
+      className={`sticky top-0 z-40 transition-colors duration-200 ${
         isScrolled
-          ? 'border-b border-[#E5E7EB]/70 bg-[#FAF9F6]/80 backdrop-blur-md shadow-[0_1px_12px_-4px_rgba(17,24,39,0.06)]'
-          : 'border-b border-transparent bg-[#FAF9F6]/90'
+          ? 'border-b border-[#E5E7EB]/80 bg-[#FAF9F6]/92 backdrop-blur-[3px] shadow-[0_1px_10px_-4px_rgba(17,24,39,0.06)]'
+          : 'border-b border-transparent bg-[#FAF9F6]/95'
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-8">

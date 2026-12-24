@@ -92,17 +92,17 @@ function StampCard({
     >
       {/* Perforated outer frame */}
       <div className="h-full rounded-sm border-2 border-dashed border-[#9CA3AF]/65 bg-white p-1.5 shadow-[0_8px_24px_-8px_rgba(13,74,62,0.16)] transition-all group-hover:border-[#0D4A3E] group-hover:shadow-[0_14px_30px_-8px_rgba(13,74,62,0.28)]">
-        <div className="flex h-full flex-col justify-between rounded-[2px] border border-[#DEDBD2] bg-[#FAF9F6]/65 p-3.5 transition-colors group-hover:border-[#0D4A3E]/40 group-hover:bg-white">
+        <div className="flex h-full flex-col rounded-[2px] border border-[#DEDBD2] bg-[#FAF9F6]/65 p-3.5 transition-colors group-hover:border-[#0D4A3E]/40 group-hover:bg-white">
           <div>
             <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-[9.5px] font-semibold tracking-[0.14em] text-[#EA580C] uppercase">
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[9.5px] font-semibold tracking-[0.14em] text-[#EA580C] uppercase">
                   {project.eyebrow}
                 </p>
-                <h3 className="font-display mt-0.5 text-[16.5px] font-bold tracking-tight text-[#111827] group-hover:text-[#0D4A3E]">
+                <h3 className="font-display mt-0.5 truncate text-[16.5px] font-bold tracking-tight text-[#111827] group-hover:text-[#0D4A3E]">
                   {project.title}
                 </h3>
-                <p className="text-[11.5px] font-medium text-[#374151]">
+                <p className="truncate text-[11.5px] font-medium text-[#374151]">
                   {project.subtitle}
                 </p>
               </div>
@@ -117,12 +117,12 @@ function StampCard({
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-end justify-between gap-2">
-            <div className="flex flex-wrap gap-1.5">
+          <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+            <div className="flex min-w-0 flex-wrap gap-1 sm:flex-nowrap sm:overflow-hidden">
               {project.tags.slice(0, 3).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 text-[11px] font-normal text-[#6B7280]"
+                  className="shrink-0 whitespace-nowrap rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2 py-0.5 text-[10px] font-normal text-[#6B7280]"
                 >
                   {tag}
                 </span>
@@ -318,7 +318,7 @@ export function ProjectWheel({ projects, onSelectProject }: ProjectWheelProps) {
                 top: `${topPct}%`,
                 transform: 'translate(-50%, -50%)',
               }}
-              className="absolute z-10 w-[210px] md:w-[265px] lg:w-[295px]"
+              className="absolute z-10 flex h-[220px] w-[225px] flex-col md:h-[230px] md:w-[275px] lg:h-[235px] lg:w-[295px]"
             >
               <StampCard
                 project={project}
@@ -347,7 +347,7 @@ export function ProjectWheel({ projects, onSelectProject }: ProjectWheelProps) {
             <div
               key={project.id}
               data-mobile-card={project.id}
-              className="w-[85vw] shrink-0 snap-center"
+              className="flex min-h-[220px] w-[85vw] shrink-0 snap-center flex-col"
             >
               <StampCard
                 project={project}

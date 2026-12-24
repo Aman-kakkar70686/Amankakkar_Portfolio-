@@ -1,5 +1,11 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import {
+  CandyCaneIcon,
+  OrnamentIcon,
+  PineTreeIcon,
+  SnowflakeIcon,
+} from './ChristmasAccents';
 import { PortfolioAssistant } from './PortfolioAssistant';
 
 interface HeroProps {
@@ -14,7 +20,59 @@ export function Hero({
   onOpenContact,
 }: HeroProps) {
   return (
-    <section className="bg-transparent">
+    <section className="relative overflow-x-clip bg-transparent">
+      {/* Visible Editorial Holiday Accents in Hero Whitespace */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-5 hidden flex-col items-center opacity-60 md:flex"
+      >
+        <span className="h-9 w-[1px] bg-[#9CA3AF]/60" />
+        <OrnamentIcon className="-mt-1 h-7 w-7" />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-6 hidden flex-col items-center opacity-60 md:flex"
+      >
+        <span className="h-11 w-[1px] bg-[#9CA3AF]/60" />
+        <OrnamentIcon className="-mt-1 h-7 w-7" />
+      </div>
+
+      {/* Scattered Crisp Snowflakes in Open Margins (clear of copy/buttons) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-8 left-16 hidden opacity-55 lg:block"
+      >
+        <SnowflakeIcon className="h-4 w-4" />
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-28 left-5 hidden opacity-50 xl:block"
+      >
+        <SnowflakeIcon className="h-3.5 w-3.5" />
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-14 right-20 hidden opacity-55 lg:block"
+      >
+        <SnowflakeIcon className="h-4 w-4" />
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-12 left-1/2 hidden opacity-50 lg:block"
+      >
+        <SnowflakeIcon className="h-3.5 w-3.5" />
+      </div>
+
+      {/* Minimal Pine Tree + Candy Cane Tucked in Bottom-Left Margin */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-5 left-5 hidden items-end gap-1.5 opacity-55 lg:flex"
+      >
+        <PineTreeIcon className="h-7 w-7" />
+        <CandyCaneIcon className="h-5 w-5 rotate-12" />
+      </div>
+
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:py-20">
         {/* Left Column */}
         <div className="lg:col-span-7">
