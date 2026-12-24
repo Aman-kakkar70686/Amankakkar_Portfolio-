@@ -238,7 +238,7 @@ async function callGeminiModel(
         contents: [{ role: 'user', parts: userParts }],
         generationConfig: {
           temperature: 0.25,
-          maxOutputTokens: 380,
+          maxOutputTokens: 1024,
         },
       }),
     },
