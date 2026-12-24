@@ -505,11 +505,36 @@ export function getPortfolioAssistantReply(query: string): AssistantResponse {
     };
   }
 
-  if (q.includes('location') || q.includes('nyc') || q.includes('new york') || q.includes('bengaluru') || q.includes('relocat') || q.includes('when') || q.includes('available') || q.includes('january') || q.includes('2027')) {
+  if (
+    q.includes('location') ||
+    q.includes('nyc') ||
+    q.includes('new york') ||
+    q.includes('bengaluru') ||
+    q.includes('relocat') ||
+    q.includes('when') ||
+    q.includes('available') ||
+    q.includes('full-time') ||
+    q.includes('full time') ||
+    q.includes('onsite') ||
+    q.includes('noc') ||
+    q.includes('analyst') ||
+    q.includes('global') ||
+    q.includes('january') ||
+    q.includes('2027')
+  ) {
     return {
       answer:
-        'Aman is targeting AI Product Manager, Associate Product Manager, or Forward Deployed Engineer roles in Bengaluru or New York City (NYC), available starting January 2027.',
-      followUps: ['What are Aman’s technical skills?', 'What is Aman currently building with MaxPayne?'],
+        'Aman is available for full-time onsite roles starting January 2027 via a college No Objection Certificate (NOC)—targeting AI Product Manager, Associate Product Manager (APM), Forward Deployed Engineer (FDE), and Business/Product Analyst roles in Bengaluru (and open to global opportunities).',
+      followUps: ['What kind of AI PM work does Aman do?', 'What is Aman studying now?'],
+    };
+  }
+
+  if (q.includes('ai pm') || q.includes('product work') || q.includes('what kind of') || q.includes('what does aman do')) {
+    return {
+      answer:
+        'Aman builds AI products that hold up in production, not just demos. He turns ambiguous briefs into measurable AI workflows—combining client discovery, prototyping, and LLM evaluation to ship 0-to-1 products with engineering:\n• Previously delivered the 0-to-1 VSL Logistics Portal at viki.ai alongside automated LLM evaluation harnesses.\n• Built Zentriq (Python, FastAPI, PostgreSQL, Gemini 2.5 Flash) and paid client prototypes for Hawky.ai × Breltz Bags and the 5-species Santalum Classifier.',
+      followUps: ['When is Aman available for full-time work?', 'What is Zentriq?'],
+      sectionLink: { label: 'Explore Selected Work', href: '#projects' },
     };
   }
 
@@ -576,7 +601,7 @@ export function getPortfolioAssistantReply(query: string): AssistantResponse {
   ) {
     return {
       answer:
-        'Aman is currently pursuing a Master of Computer Applications (MCA) at Kristu Jayanti University in Bengaluru, Karnataka.\n\nPreviously, he completed his BCA in AI & Data Science at Poornima University in Jaipur, Rajasthan in May 2025.',
+        'Aman is currently pursuing a Master of Computer Applications (MCA) at Kristu Jayanti University, Bengaluru (graduating in 2027).\n\nPreviously, he completed his BCA in AI & Data Science at Poornima University, Jaipur in May 2025.',
       followUps: ['What certificates does Aman hold?', 'What are Aman’s core skills?'],
       sectionLink: { label: 'View About & Education', href: '#about' },
     };
@@ -637,11 +662,11 @@ export function getPortfolioAssistantReply(query: string): AssistantResponse {
 
   return {
     answer:
-      'Aman Kakkar is an AI Product Manager & Forward Deployed Engineer targeting Bengaluru and NYC. He led the 0-to-1 build of Vikram Solar’s VSL Logistics Portal at Viki.ai, delivered client discovery & paid prototypes for Hawky.ai × Breltz Bags and the 5-species Santalum Classifier, built Zentriq (Python + FastAPI + Gemini 2.5 Flash), and is pursuing his MCA at Kristu Jayanti University.',
+      'Aman builds AI products that hold up in production, not just demos—turning ambiguous briefs into measurable AI workflows through client discovery, prototyping, and LLM evaluation. He delivered the VSL Logistics Portal at viki.ai, shipped paid prototypes for Hawky.ai × Breltz Bags and the Santalum Classifier, built Zentriq, and is pursuing his MCA at Kristu Jayanti University (available for full-time onsite roles starting January 2027 via college NOC).',
     followUps: [
-      'What is Zentriq?',
-      'How does Aman run client discovery?',
-      'What are Aman’s strengths?',
+      'What is Aman studying now?',
+      'When is Aman available for full-time work?',
+      'What kind of AI PM work does Aman do?',
     ],
   };
 }
